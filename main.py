@@ -9,7 +9,7 @@ from pathlib import Path
 from scipy.special import expit
 from xgboost import XGBClassifier
 from contextlib import asynccontextmanager
-from fastapi.staticfiles import StaticFiles
+
 
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_DIR = BASE_DIR / "portable_model"
@@ -107,9 +107,3 @@ def predict(data: LoanApplication):
         "Result": "High Risk" if prediction == 1 else "Low Risk"
     }
 
-
-app.mount(
-    "/",
-    StaticFiles(directory=str(BASE_DIR / "static"), html=True),
-    name="static"
-)
